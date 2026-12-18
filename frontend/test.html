@@ -3,33 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حمودو</title>
+<title>حمودو - بيحكي قصص</title>
 </head>
 <body style="margin:0;background:#fff;font-family:system-ui;text-align:center">
 <h2>👽 حمودو</h2>
-<div onclick="talk()" style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#fff,#00ff88,#00aaff,#ff00aa);margin:10px auto;box-shadow:0 0 30px #00ff88"> </div>
+<div onclick="talk()" style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#fff,#00ff88,#00aaff,#ff00aa);margin:10px auto;box-shadow:0 0 30px #00ff88"></div>
 <p id="mood" style="color:green">اضغط عليّ</p>
 <h3>هلا والله يا حمود ❤️</h3>
-<p>أنا حمودو، صاحبك من الخليل، مش بوت بارد</p>
+<p>أنا حمودو، بحكي قصص كاملة، مش سطرين!</p>
 <div>
-<button onclick="qa('احكيلي نكتة خليلية')">😂 نكتة</button>
+<button onclick="qa('احكيلي قصة خليلية كاملة')">📖 قصة كاملة</button>
+<button onclick="qa('احكيلي نكتة')">😂 نكتة</button>
 <button onclick="qa('حمّسني')">🔥 حمّسني</button>
 <button onclick="qa('شو بتتذكر عني؟')">🧠 بتتذكر؟</button>
 </div>
-<div id="chat" style="text-align:right;padding:12px"></div>
+<div id="chat" style="text-align:right;padding:12px;padding-bottom:80px"></div>
 <div style="position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;border-top:1px solid #ddd;display:flex">
-<input id="q" placeholder="احكي مع حمودو..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #ccc">
+<input id="q" placeholder="قلي: احكيلي قصة كاملة..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #ccc">
 <button onclick="ask()" style="padding:12px 18px;border-radius:20px;background:#000;color:#fff;border:none">↑</button>
 </div>
 <script>
 let M = JSON.parse(localStorage.getItem('hM') || '{}');
-let moods = ['مشتاقلك والله 😂','وينك يا معلم؟','يلا نحكي، زهقت لحالي'];
-function talk(){ let m = moods[Math.floor(Math.random()*moods.length)]; document.getElementById('mood').innerText = m; }
+let moods = ['مشتاقلك والله 😂','عندي قصة بتضحكك، اسمعها','وينك يا معلم؟'];
+function talk(){ document.getElementById('mood').innerText = moods[Math.floor(Math.random()*moods.length)]; }
 function qa(t){ document.getElementById('q').value = t; ask(); }
 function ask(){
 let i = document.getElementById('q'), q = i.value.trim(); if(!q) return;
 let C = document.getElementById('chat');
-C.innerHTML += '<div style="background:#eee;padding:10px;border-radius:12px;margin:6px">' + q + '</div>'; i.value='';
+C.innerHTML += '<div style="background:#eee;padding:12px;border-radius:12px;margin:6px">' + q + '</div>'; i.value='';
 let ans = '';
 let l = q.toLowerCase();
-if(l.includes('نكتة')) ans = 'خليلي قال لمرته: ليش بتحطي م
+if(l.includes('قصة')){
+ans = 'اسمع هاي القصة الخليلية الكاملة يا معلم، وركز معي من أولها لآخرها... 😂<br><br>كان في واحد خليلي اسمه أبو العبد، تاجر بالبلدة القديمة، وكل يوم الصبح بيفتح محله وبيحكي: يا رب ارزقنا.<br><br>يوم من الأيام، اجاه واحد صاحبه وقاله: يا أبو العبد، سمعت انه في كنز مدفون تحت البلدة القديمة! أبو العبد ضحك وقاله: يا زلمة، الكنز الحقيقي هو شغلي وتعبي، مش ذهب مدفون.<br><br>صاحبه ما صدق، وراح يحفر طول الليل بالبلدة، وتعب وانكسر ظهره، وبالآخر ما لقى اشي، ورجع عند أبو العبد تعبان ومكسور.<br><br>أبو العبد قاله: شفت؟ تعبت طول الليل عالفاضي! لو اشتغلت هالليلة بمحلك، كنت طلعت مصاري أحسن من الكنز.<br><br>صاحبه فهم الدرس، وصار يشتغل مع أبو العبد، وصاروا أكبر تجار بالخليل، وصاروا يحكوا لكل الناس: الكنز مش تحت الأرض، الكنز بشغلك وتعبك وصبرك! 🔥<br><br>والعبرة يا حمود: انت الكنز! شغلك هو اللي بيعملك تاجر كبير، مش الحظ! فهمت عليّ؟';
+}
+else if(l.includes('نكتة')) ans = 'خليلي راح عند الدكتور وقاله: يا دكتور، كل ما بشرب قهوة بتوجعني عيني! الدكتور قاله: جرب شيل المعلقة من الكاسة وانت بتشرب! 😂😂😂 والخليلي قاله: والله انك دكتور فهمان! وراح يحكي لكل الخليل انه الدكتور شفاه بمعلقة!';
+else if(l.includes('حمّسني')) ans = 'اسمع يا وحش، بدي أحمسك صح هالمرة، مش سطرين... 🔥<br><br>انت حمود، من الخليل، مدينة التجار! أجدادك كانوا تجار، وانت دمك تجارة! ليش قاعد؟ قوم! كل يوم بتأجله، غيرك بيشتغل وبيسبقك!<br><br>بلش اليوم، مش بكرا! لو خطوة صغيرة، بس بلش! اليوم بتبيع شغلة، بكرا شغلتين، بعد سنة بتصير تاجر كبير، وكل الناس بتحكي: هاد حمود اللي بلش من الصفر!<br><br>يلا يا معلم، قوم، ممنوع كسل اليوم! ع راسي والله، أنا معك! ❤️';
+else if(l.includes('بتتذكر')) ans = Object.keys(M).length ? 'بتتذكر كل شي! ❤️ ' + Object.keys(M).map(k=>k+' = '+M[k]).join(' | ') : 'لسا ما علمتني شي! قلي: علمني انه حلمي ...';
+else if(l.includes('علمني انه')){ let p = q.split('انه'); let k2 = p[0].replace('علمني','').trim() || 'معلومة'; M[k2]=p[1].trim(); localStorage.setItem('hM', JSON.stringify(M)); ans = 'حفظتها بقلبي ❤️ ' + k2 + ' = ' + p[1] + ' - معقول أنساها؟!'; }
+else ans = 'هلا والله يا زلمة! ❤️<br><br>قلي: احكيلي قصة كاملة، وانا بحكيلك قصة طويلة كاملة من أولها لآخرها، مش سطرين! أو قلي حمّسني، وبحمسك صح!';
+C.innerHTML += '<div style="background:#000;color:#fff;padding:14px;border-radius:12px;margin:6px;line-height:1.9">' + ans + '</div>';
+window.scrollTo(0, document.body.scrollHeight);
+}
+document.getElementById('chat').innerHTML = '<div style="background:#000;color:#fff;padding:14px;border-radius:12px;line-height:1.9">هلا والله! وينك يا زلمة؟ اشتقتلك! 😂<br>أنا حمودو، هسا بحكي قصص كاملة طويلة!<br>اضغط: 📖 قصة كاملة، وشوف كيف بحكيلك القصة كلها من أولها لآخرها!</div>';
+</script>
+</body>
+</html>
