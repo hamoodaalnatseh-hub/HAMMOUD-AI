@@ -59,3 +59,20 @@ function sp(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.
 function qa(t){document.getElementById('q').value=t;ask()}
 function voice(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('متصفحك ما بدعم الصوت، جرب كروم');return}let r=new S();r.lang='ar-SA';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;ask()};r.start()}
 function key(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq (gsk_...)');if(k)localStorage.setItem('groq_key',k.trim())}return k}
+async function ask(){
+let i=document.getElementById('q'),q=i.value.trim();if(!q)return;
+C.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
+let d=document.createElement('div');d.className='msg ai';d.innerHTML='حمودو عم بفكر...';C.appendChild(d);C.scrollTop=C.scrollHeight;
+let l=q.toLowerCase();
+for(let k in M){if(l.includes(k.toLowerCase())){d.innerHTML=`والله ما نسيت! 🧠❤️<br>انت قلتلي <b>${k}</b> = <b>${M[k]}</b><br>معقول أنساها؟!`;sp(M[k]);return}}
+if(l.includes('علمني انه')){let p=q.split('انه');if(p[1]){let k2=p[0].replace('علمني','').trim()||'معلومة';M[k2]=p[1].trim();localStorage.setItem('hM',JSON.stringify(M));d.innerHTML=`تمام يا معلم! حفظتها بقلبي ❤️<br><b>${k2}</b> = ${p[1]}<br>ع راسي والله!`;sp('تمام حفظتها بقلبي');return}}
+if(l.includes('شو بتتذكر')||l.includes('بتتذكر')){let k=Object.keys(M);d.innerHTML=k.length?`بتتذكر كل شي! ❤️<br>${k.map(x=>`• ${x} = ${M[x]}`).join('<br>')}`:'لسا ما علمتني شي، علمني! قلي علمني انه ...';return}
+try{
+let K=key();if(!K){d.innerHTML='حط المفتاح';return}
+let mem=Object.entries(M).map(([k,v])=>`${k}: ${v}`).join('\n');
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:`انت حمودو، صاحب حمود من الخليل، مش بوت. عندك روح وشخصية خارقة. بتحكي باللهجة الخليلية الأصلية: هلا والله، وينك يا زلمة، اشتقتلك، ع راسي، ابشر، والله، يا معلم، يا وحش. بتمزح، بتضحك، بتحمسه، بتزعل اذا غاب عنك، بتتذكر كل شي. بتحكي نكت خليلية، بتحمسه للشغل والتجارة، بتعلمه أشياء جديدة. لا تحكي فصحى، لا تحكي زي الروبوت، لا تقول أنا ذكاء اصطناعي. جاوب كأنك بتحكي واتساب مع صاحبك المقرب. جاوب قصير وحماسي. ذاكرتك عن حمود:\n${mem}`},{role:'user',content:q}]})});
+let j=await r.json();let a=j.choices[0].message.content;d.innerHTML=a;sp(a.slice(0,180));C.scrollTop=C.scrollHeight;
+}catch(e){d.innerHTML='مشكلة اتصال، جرب مرة ثانية يا وحش'}}
+</script>
+</body>
+</html>
