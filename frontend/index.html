@@ -1,14 +1,53 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HAMMOUD AI</title>
-<style>body{margin:0;font-family:system-ui;background:#0a0a12;color:#fff}header{text-align:center;padding:20px}h1{margin:0}h1 span{color:#00ff88}#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:100px;display:flex;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.8;white-space:pre-wrap}.me{background:#00ff88;color:#000;align-self:flex-start}.ai{background:#23233a;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px;display:flex;gap:8px}input{flex:1;padding:14px;border-radius:999px;border:none;background:#222;color:#fff}button{padding:14px 18px;border-radius:999px;border:none;background:#00ff88;font-weight:800}</style>
+<style>body{margin:0;font-family:system-ui;background:#0a0a12;color:#fff}header{text-align:center;padding:18px 12px;background:#111}h1{margin:0}h1 span{color:#00ff88}p{color:#aaa;font-size:13px}.btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.b{background:#222;color:#fff;border:1px solid #444;padding:9px 13px;border-radius:999px;font-size:13px}#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:110px;display:flex;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.8;white-space:pre-wrap}.me{background:#00ff88;color:#000;align-self:flex-start}.ai{background:#23233a;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px;display:flex;gap:8px}input{flex:1;padding:14px;border-radius:999px;border:none;background:#222;color:#fff}button{padding:14px 18px;border-radius:999px;border:none;background:#00ff88;font-weight:800}.box{background:#1a1a24;border:1px solid #444;border-radius:16px;padding:14px;display:none;margin:14px auto;max-width:700px}.box input,.box select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff}.box button{width:100%;margin-top:8px}.ord{background:#1a1a24;border:1px solid #333;padding:12px;border-radius:12px;margin:8px 0}</style>
 </head>
 <body>
-<header><h1>HAMMOUD <span>AI</span></h1><p>اسأل أي شي</p></header>
-<div id="chat"><div class="msg ai">أهلاً حمود! اسألني أي شي</div></div>
+<header><h1>HAMMOUD <span>AI</span></h1><p>مساعدك + متابعة زباينك</p>
+<div class="btns">
+<button class="b" onclick="showOrder()">🛒 أنا زبون بدي أطلب</button>
+<button class="b" onclick="showOrders()">📋 طلبات الزباين</button>
+<button class="b" onclick="quick('اكتبلي رسالة متابعة لزبون سأل عن السعر وما اشترى')">💬 رسالة متابعة</button>
+</div></header>
+
+<div class="box" id="orderBox">
+<b>🛒 اطلب هسا</b>
+<input id="oName" placeholder="اسمك">
+<input id="oPhone" placeholder="رقم واتسابك">
+<input id="oItem" placeholder="شو بدك تطلب؟">
+<input id="oCity" placeholder="مدينتك - الخليل، رام الله...">
+<button onclick="saveOrder()">ابعت الطلب ✅</button>
+</div>
+
+<div id="chat"><div class="msg ai">أهلاً! أنا HAMMOUD AI<br><br>• إذا انت زبون، اضغط <b>🛒 أنا زبون بدي أطلب</b><br>• إذا بدك تسأل أي سؤال، اكتب تحت</div></div>
+
 <div class="bar"><input id="q" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ابعت</button></div>
+
 <script>
-async function ask(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';let d=document.createElement('div');d.className='msg ai';d.innerHTML='عم بفكر...';c.appendChild(d);try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('جاوب بالعربي جواب طويل مفصل مع أمثلة وخطوات. سؤال: '+q));d.innerHTML=await r.text();}catch(e){d.innerHTML='مشكلة اتصال'}window.scrollTo(0,document.body.scrollHeight)}
+function showOrder(){document.getElementById('orderBox').style.display='block';document.getElementById('orderBox').scrollIntoView()}
+function saveOrder(){
+let n=document.getElementById('oName').value;let p=document.getElementById('oPhone').value;let it=document.getElementById('oItem').value;let c=document.getElementById('oCity').value;
+if(!n||!p||!it){alert('عبي الاسم والرقم والطلب');return}
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+orders.push({n,p,it,c,time:new Date().toLocaleString('ar')});
+localStorage.setItem('orders',JSON.stringify(orders));
+document.getElementById('orderBox').style.display='none';
+let ch=document.getElementById('chat');
+ch.innerHTML+=`<div class='msg ai'>شكراً ${n}! ✅<br>وصل طلبك: <b>${it}</b><br>رح نتواصل معك على واتساب ${p} بأسرع وقت.<br>شكراً لأنك اخترتنا! 🔥</div>`;
+window.scrollTo(0,document.body.scrollHeight)
+}
+function showOrders(){
+let orders=JSON.parse(localStorage.getItem('orders')||'[]');
+let ch=document.getElementById('chat');
+if(!orders.length){ch.innerHTML+=`<div class='msg ai'>لسا ما فيه طلبات.</div>`;return}
+let h='<b>📋 طلبات الزباين:</b><br><br>';
+orders.forEach((o,i)=>{h+=`<div class='ord'><b>${i+1}. ${o.n}</b> - ${o.p}<br>طلب: ${o.it}<br>مدينة: ${o.c}<br>وقت: ${o.time}<br><a href="https://wa.me/${o.p.replace(/[^0-9]/g,'')}" style="color:#00ff88">📱 راسله واتساب</a></div>`});
+ch.innerHTML+=`<div class='msg ai'>${h}</div>`;
+window.scrollTo(0,document.body.scrollHeight)
+}
+function quick(t){document.getElementById('q').value=t;ask()}
+async function ask(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';let d=document.createElement('div');d.className='msg ai';d.innerHTML='عم بفكر...';c.appendChild(d);try{let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('انت HAMMOUD AI، مساعد تاجر. جاوب بالعربي، جواب عملي، ساعد بالبيع ومتابعة الزباين. سؤال: '+q));d.innerHTML=await r.text();}catch(e){d.innerHTML='مشكلة اتصال'}window.scrollTo(0,document.body.scrollHeight)}
 </script>
 </body>
 </html>
