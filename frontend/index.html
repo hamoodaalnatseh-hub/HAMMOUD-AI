@@ -31,7 +31,7 @@ c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
 let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';c.appendChild(d);
 let KEY=getKey();if(!KEY){d.innerHTML='ما حطيت المفتاح';return}
 try{
-let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'system',content:'انت HAMMOUD AI. جاوب بالعربي باختصار.'},{role:'user',content:q}]})});
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'انت HAMMOUD AI. جاوب بالعربي باختصار.'},{role:'user',content:q}]})});
 let j=await r.json();
 if(j.error){d.innerHTML='<b>HAMMOUD:</b> الخطأ: '+j.error.message;return}
 d.innerHTML='<b>HAMMOUD:</b> '+j.choices[0].message.content;
