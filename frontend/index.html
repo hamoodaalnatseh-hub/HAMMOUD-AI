@@ -19,36 +19,53 @@
 <div class="top"><b>واتساب</b><div>📷 ⋮</div></div>
 <div class="search">🔍 بحث...</div>
 <div class="chatrow"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><div class="n">HAMMOUD AI 🤖</div><div class="m">🎤 هلا والله، نورتنا...</div></div><div class="badge">1</div></div>
-<div class="chatrow"><img src="https://i.pravatar.cc/100?img=32"><div style="flex:1"><div class="n">ام سند</div><div class="m">مكالمة صوتية</div></div></div>
 </div>
 
 <div id="popup">
 <div style="text-align:left"><span onclick="closePop()" style="font-size:24px;cursor:pointer">✕</span></div>
 <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400">
 <h2>تخلّص من الأعمال الروتينية<br>المرهقة باستخدام<br>HAMMOUD AI</h2>
-<p>احكي مع حمود، بلهجتنا، مش صوت روبوت. بيتعلم منك وبيعلمك.</p>
+<p>احكي مع حمود، بلهجتنا، بيتعلم منك وبيعلمك.</p>
 <button class="btn" onclick="startChat()">تثبيت تطبيق HAMMOUD AI</button>
-<button class="btn2" onclick="openWhats()">💬 افتحني على واتساب - 972595496666</button>
-<p style="font-size:11px;margin-top:10px">اضغط تثبيت عشان يصير عندك أيقونة على شاشتك</p>
+<button class="btn2" onclick="openWhats()">💬 افتحني على واتساب</button>
 </div>
 
-<div style="max-width:700px;margin:0 auto;padding:0 14px"><div class="btns"><button class="b" onclick="showBox('teachBox')">🧠 علّمني</button><button class="b" onclick="showBox('ideaBox')">💡 فكرة جديدة</button><button class="b" onclick="showMemory()">📚 شو بتتذكر؟</button><button class="b" onclick="showIdeas()">💡 أفكاري</button><button class="b" onclick="askLesson()">🎓 علّمني شي اليوم</button></div></div>
+<div style="max-width:700px;margin:0 auto;padding:0 14px"><div class="btns"><button class="b" onclick="showBox('teachBox')">🧠 علّمني</button><button class="b" onclick="showBox('ideaBox')">💡 فكرة جديدة</button><button class="b" onclick="showMemory()">📚 شو بتتذكر؟</button><button class="b" onclick="showIdeas()">💡 أفكاري</button><button class="b" onclick="askLesson()">🎓 علّمني شي اليوم</button><button class="b" onclick="localStorage.removeItem('groq_key');alert('تم مسح المفتاح')">🔑 غير المفتاح</button></div></div>
 <div class="box" id="teachBox"><b>🧠 علّمني شي جديد</b><input id="tQ" placeholder="مثال: شو شغلي؟"><input id="tA" placeholder="الجواب اللي بدك أحفظه"><button onclick="teachMe()">احفظ بذاكرتك ✅</button></div>
 <div class="box" id="ideaBox"><b>💡 فكرة جديدة منك</b><textarea id="ideaText" placeholder="اكتب فكرتك هون..."></textarea><button onclick="saveIdea()">احفظ فكرتي 💡</button></div>
 
-<div id="chat"><div class="msg ai">هلا والله حمود! 👋🔥<br>أنا مش بوت عادي، أنا عندي ذاكرة!<br><br>🧠 علّمني: قلي `علمني انه اسمي حمود`<br>💡 أفكارك: اكتب فكرة وأنا بحفظها وبطورها<br>🎓 اتعلم مني: قلي `علمني شي اليوم`</div></div>
+<div id="chat"><div class="msg ai">هلا والله حمود! 👋🔥<br>أنا عندي ذاكرة!<br><br>🧠 علّمني: قلي علمني انه اسمي حمود<br>💡 أفكارك: اكتب فكرة وأنا بحفظها<br>🎓 اتعلم مني: قلي علمني شي اليوم</div></div>
 <div id="botTalk"></div>
 <div id="bot" onclick="botTalk()">🤖</div>
 <div class="bar" id="bar"><input id="q" placeholder="احكي معي..." onkeydown="if(event.key==='Enter')ask()"><button onclick="startVoice()">🎤</button><button onclick="ask()">➤</button></div>
-<audio id="greetAudio" src="greeting.mp3" preload="auto"></audio>
 
 <script>
 let memory=JSON.parse(localStorage.getItem('h_memory')||'{}');
 let ideas=JSON.parse(localStorage.getItem('h_ideas')||'[]');
 let MY_WHATS='972595496666';
-function showBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block'}
-function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.92;u.pitch=0.95;let vs=speechSynthesis.getVoices();let ar=vs.find(v=>v.lang.includes('ar'));if(ar)u.voice=ar;speechSynthesis.speak(u)}catch(e){}}
-function playGreeting(){let a=document.getElementById('greetAudio');a.play().catch(()=>{speak('هلا والله، أهلا وسهلا فيك عند حمود، نورتنا والله')})}
-let greeted=false;document.addEventListener('click',()=>{if(!greeted){greeted=true;playGreeting()}});
-function botTalk(){let talks=['أنا هون حمود! 🔥','احكي معي، أنا سامعك','علمني شي جديد اليوم','انت وحش! 💪'];let t=talks[Math.floor(Math.random()*talks.length)];let b=document.getElementById('botTalk');b.style.display='block';b.innerText=t;speak(t);setTimeout(()=>b.style.display='none',3000)}
-function closePop(){document.getElementById('popup
+function showBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block';document.getElementById(id).scrollIntoView()}
+function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.92;u.pitch=0.95;speechSynthesis.speak(u)}catch(e){}}
+function botTalk(){let t='أنا هون حمود! احكي معي';let b=document.getElementById('botTalk');b.style.display='block';b.innerText=t;speak(t);setTimeout(()=>b.style.display='none',3000)}
+function closePop(){document.getElementById('popup').style.display='none'}
+function startChat(){document.getElementById('popup').style.display='none';document.getElementById('home').style.display='none';document.getElementById('chat').style.display='flex';document.getElementById('bar').style.display='flex';document.getElementById('bot').style.display='flex';speak('هلا والله، أهلا وسهلا فيك عند حمود، نورتنا والله')}
+function openWhats(){let msg=encodeURIComponent('أهلاً حمود! بدي أطلب من HAMMOUD AI');window.open('https://wa.me/'+MY_WHATS+'?text='+msg,'_blank')}
+function teachMe(){let q=document.getElementById('tQ').value.trim();let a=document.getElementById('tA').value.trim();if(!q||!a){alert('عبي الاثنين');return}memory[q.toLowerCase()]=a;localStorage.setItem('h_memory',JSON.stringify(memory));document.getElementById('teachBox').style.display='none';document.getElementById('chat').style.display='flex';document.getElementById('chat').innerHTML+=`<div class='msg ai'>تمام يا معلم! ✅ حفظتها!<br><b>${q}</b> = <b>${a}</b></div>`;speak('تمام يا معلم، حفظتها')}
+function saveIdea(){let t=document.getElementById('ideaText').value.trim();if(!t){alert('اكتب الفكرة');return}ideas.push({text:t,time:new Date().toLocaleString('ar')});localStorage.setItem('h_ideas',JSON.stringify(ideas));document.getElementById('ideaBox').style.display='none';document.getElementById('chat').style.display='flex';document.getElementById('chat').innerHTML+=`<div class='msg ai'>💡 فكرة خرافية! حفظتها!<br><b>${t}</b></div>`;speak('فكرة خرافية، حفظتها')}
+function showMemory(){let keys=Object.keys(memory);let c=document.getElementById('chat');c.style.display='flex';if(!keys.length){c.innerHTML+=`<div class='msg ai'>لسا ما علمتني شي</div>`;return}let h='🧠 <b>شو بتتذكر:</b><br>';keys.forEach(k=>{h+=`• <b>${k}</b> = ${memory[k]}<br>`});c.innerHTML+=`<div class='msg ai'>${h}</div>`}
+function showIdeas(){let c=document.getElementById('chat');c.style.display='flex';if(!ideas.length){c.innerHTML+=`<div class='msg ai'>لسا ما عندك أفكار</div>`;return}let h='💡 <b>أفكارك:</b><br>';ideas.forEach((x,i)=>{h+=`<div class='idea'><b>${i+1}. ${x.text}</b><br><small>${x.time}</small></div>`});c.innerHTML+=`<div class='msg ai'>${h}</div>`}
+function askLesson(){document.getElementById('chat').style.display='flex';document.getElementById('q').value='علمني شي جديد اليوم مفيد لشغلي وحياتي';ask()}
+function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('استعمل Chrome');return}let r=new SR();r.lang='ar-SA';r.onresult=(e)=>{document.getElementById('q').value=e.results[0][0].transcript;ask()};r.start()}
+function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq (gsk_...)');if(k){localStorage.setItem('groq_key',k.trim())}}return k}
+async function ask(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.style.display='flex';c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';let d=document.createElement('div');d.className='msg ai';d.innerHTML='🧠 عم بفكر...';c.appendChild(d);let low=q.toLowerCase();
+for(let k in memory){if(low.includes(k.toLowerCase())){d.innerHTML=`أنا متذكر! 🧠<br><b>${k}</b> = <b>${memory[k]}</b>`;return}}
+if(low.includes('علمني انه')){let parts=q.split('انه');if(parts[1]){let key=parts[0].replace('علمني','').trim()||'معلومة';memory[key]=parts[1].trim();localStorage.setItem('h_memory',JSON.stringify(memory));d.innerHTML=`تمام! حفظتها! ✅<br><b>${key}</b> = ${parts[1]}`;return}}
+if(low.includes('شو بتتذكر')){showMemory();d.remove();return}
+if(low.includes('افكاري')){showIdeas();d.remove();return}
+try{let KEY=getKey();if(!KEY){d.innerHTML='حط المفتاح';return}
+let memText=Object.entries(memory).map(([k,v])=>`${k}: ${v}`).join('\n');
+let ideasText=ideas.map(x=>x.text).join('\n');
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:`انت HAMMOUD AI، صاحب حمود، بتحكي باللهجة الفلسطينية الخليلية: هلا والله، نورتنا، ع راسي، ابشر. ذاكرتك:\n${memText}\nأفكار حمود:\n${ideasText}\nلا تقول أنا ذكاء اصطناعي.`},{role:'user',content:q}]})});let j=await r.json();if(j.error){d.innerHTML='الخطأ: '+j.error.message;return}let ans=j.choices[0].message.content;d.innerHTML=ans;speak(ans.slice(0,180));}catch(e){d.innerHTML='مشكلة اتصال، جرب مرة ثانية'}
+window.scrollTo(0,document.body.scrollHeight)}
+</script>
+</body>
+</html>
