@@ -18,12 +18,12 @@ button{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font
 </style>
 </head>
 <body>
-<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>عقل حقيقي - بيجاوب على كل شي</p><button class="small" onclick="localStorage.removeItem('groq_key');alert('تم مسح المفتاح القديم، هسا اسأل سؤال ورح يطلب منك الجديد')">🔑 غير المفتاح / امسح القديم</button></header>
+<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>عقل حقيقي - بيجاوب على كل شي</p><button class="small" onclick="localStorage.removeItem('groq_key');alert('تم مسح المفتاح القديم')">🔑 غير المفتاح</button></header>
 <div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! اسألني أي شي 🧠</div></div>
 <div style="height:90px"></div>
 <div class="bar"><input id="q" placeholder="اكتب أي سؤال..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ابعت ➤</button></div>
 <script>
-function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq الجديد هون:');if(k){k=k.trim();localStorage.setItem('groq_key',k)}}return k}
+function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq هون:');if(k){k=k.trim();localStorage.setItem('groq_key',k)}}return k}
 async function ask(){
 let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
 let c=document.getElementById('chat');
@@ -33,9 +33,9 @@ let KEY=getKey();if(!KEY){d.innerHTML='ما حطيت المفتاح';return}
 try{
 let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.1-8b-instant',messages:[{role:'system',content:'انت HAMMOUD AI. جاوب بالعربي باختصار.'},{role:'user',content:q}]})});
 let j=await r.json();
-if(j.error){d.innerHTML='<b>HAMMOUD:</b> الخطأ الحقيقي: '+j.error.message+' (كود: '+j.error.code+')';return}
+if(j.error){d.innerHTML='<b>HAMMOUD:</b> الخطأ: '+j.error.message;return}
 d.innerHTML='<b>HAMMOUD:</b> '+j.choices[0].message.content;
-}catch(e){d.innerHTML='<b>HAMMOUD:</b> مشكلة اتصال: '+e.message}
+}catch(e){d.innerHTML='<b>HAMMOUD:</b> مشكلة اتصال'}
 window.scrollTo(0,document.body.scrollHeight)
 }
 </script>
