@@ -44,3 +44,18 @@ body{margin:0;background:#070710;color:#fff;font-family:system-ui;overflow-x:hid
 <div class="chip" onclick="qa('شو حلمي؟')">💭 حلمي</div>
 </div>
 <div id="chat"><div class="msg ai" id="firstMsg">جاري التحميل...</div></div>
+<div class="bottom"><div class="in"><input id="q" placeholder="احكي مع حمودو..." onkeydown="if(event.key==='Enter')ask()"><button class="b" onclick="voice()">🎤</button><button class="b s" onclick="ask()">↑</button></div><a href="https://wa.me/972595496666?text=هلا%20والله%20حمودو!" class="wa">💬 كمل على واتساب</a></div>
+</div>
+<script>
+let M=JSON.parse(localStorage.getItem('hM')||'{}');
+let C=document.getElementById('chat');
+let moods=['مشتاقلك والله 😂','يلا نحكي، زهقت لحالي','عندي قصة بتضحكك','شو أخبارك اليوم؟','وينك يا معلم؟','هلا والله بالوحش!'];
+let hour=new Date().getHours();
+let greet=hour<12?'صباح الخير يا وحش ☀️':hour<18?'نهارك سعيد يا معلم ❤️':'مسا الخير يا زلمة 🌙';
+document.getElementById('hello').innerText=greet+' يا حمود ❤️';
+document.getElementById('firstMsg').innerHTML=greet+'!<br><br>وينك يا زلمة؟ اشتقتلك والله! 😂<br>أنا حمودو، صاحبك من الخليل.<br>مش روبوت بارد، أنا بضحك، بزعل اذا غبت، وبتذكر كل شي بتحكيلي ياه.<br><br>جرب قلي: <b>علمني انه حلمي أصير تاجر كبير</b> وشوف كيف بحفظها بقلبي!';
+function talk(){let m=moods[Math.floor(Math.random()*moods.length)];document.getElementById('mood').innerText=m;sp(m)}
+function sp(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+function qa(t){document.getElementById('q').value=t;ask()}
+function voice(){let S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){alert('متصفحك ما بدعم الصوت، جرب كروم');return}let r=new S();r.lang='ar-SA';r.onresult=e=>{document.getElementById('q').value=e.results[0][0].transcript;ask()};r.start()}
+function key(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq (gsk_...)');if(k)localStorage.setItem('groq_key',k.trim())}return k}
