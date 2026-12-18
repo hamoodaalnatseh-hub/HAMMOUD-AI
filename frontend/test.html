@@ -1,2 +1,35 @@
-<h1>هلا والله يا حمود ❤️</h1>
-<p>اذا شفت هاد، يعني الموقع شغال!</p>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حمودو</title>
+</head>
+<body style="margin:0;background:#fff;font-family:system-ui;text-align:center">
+<h2>👽 حمودو</h2>
+<div onclick="talk()" style="width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#fff,#00ff88,#00aaff,#ff00aa);margin:10px auto;box-shadow:0 0 30px #00ff88"> </div>
+<p id="mood" style="color:green">اضغط عليّ</p>
+<h3>هلا والله يا حمود ❤️</h3>
+<p>أنا حمودو، صاحبك من الخليل، مش بوت بارد</p>
+<div>
+<button onclick="qa('احكيلي نكتة خليلية')">😂 نكتة</button>
+<button onclick="qa('حمّسني')">🔥 حمّسني</button>
+<button onclick="qa('شو بتتذكر عني؟')">🧠 بتتذكر؟</button>
+</div>
+<div id="chat" style="text-align:right;padding:12px"></div>
+<div style="position:fixed;bottom:0;left:0;right:0;background:#fff;padding:10px;border-top:1px solid #ddd;display:flex">
+<input id="q" placeholder="احكي مع حمودو..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #ccc">
+<button onclick="ask()" style="padding:12px 18px;border-radius:20px;background:#000;color:#fff;border:none">↑</button>
+</div>
+<script>
+let M = JSON.parse(localStorage.getItem('hM') || '{}');
+let moods = ['مشتاقلك والله 😂','وينك يا معلم؟','يلا نحكي، زهقت لحالي'];
+function talk(){ let m = moods[Math.floor(Math.random()*moods.length)]; document.getElementById('mood').innerText = m; }
+function qa(t){ document.getElementById('q').value = t; ask(); }
+function ask(){
+let i = document.getElementById('q'), q = i.value.trim(); if(!q) return;
+let C = document.getElementById('chat');
+C.innerHTML += '<div style="background:#eee;padding:10px;border-radius:12px;margin:6px">' + q + '</div>'; i.value='';
+let ans = '';
+let l = q.toLowerCase();
+if(l.includes('نكتة')) ans = 'خليلي قال لمرته: ليش بتحطي م
