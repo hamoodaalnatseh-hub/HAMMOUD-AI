@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حمودو - صاحبك</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070710;color:#fff;font-family:system-ui}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.top{padding:14px 16px;display:flex;justify-content:space-between;border-bottom:1px solid #222}
+.hero{text-align:center;padding:14px 10px}
+.orb{width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#00ff88 25%,#00aaff 60%,#ff00aa);margin:8px auto;box-shadow:0 0 40px #00ff88,0 0 80px #00aaff;animation:f 2.5s infinite;cursor:pointer}
+@keyframes f{50%{transform:scale(1.08) translateY(-6px)}}
+#mood{font-size:13px;color:#00ff88;min-height:20px}
+.chips{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.chip{background:#181828;border:1px solid #333;padding:10px 13px;border-radius:16px;font-size:13px;white-space:nowrap;cursor:pointer}
+#chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:12px;border-radius:18px;line-height:1.9;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.me{background:#fff;color:#000;align-self:flex-start}
+.ai{background:#1c1c28;border:1px solid #333;align-self:flex-end}
+.bottom{padding:10px;border-top:1px solid #222;position:sticky;bottom:0;background:#070710}
+.in{background:#1a1a1a;border:1px solid #333;border-radius:28px;display:flex;padding
