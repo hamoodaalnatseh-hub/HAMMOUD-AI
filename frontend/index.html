@@ -5,33 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAMMOUD AI</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui;background:linear-gradient(180deg,#0a0a12,#131324);color:white;min-height:100vh}
-header{text-align:center;padding:28px 16px 10px}
-h1{margin:0;font-size:32px}
-h1 span{color:#00ff88}
-p{color:#aaa;margin:8px 0 0}
-#chat{max-width:700px;margin:20px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:12px 14px;border-radius:16px;line-height:1.6;max-width:85%}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0a12;color:#fff;min-height:100vh}
+header{text-align:center;padding:22px 14px 5px}h1{margin:0;font-size:30px}h1 span{color:#00ff88}p{color:#aaa}
+#chat{max-width:700px;margin:18px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:16px;line-height:1.7;max-width:88%;white-space:pre-wrap}
 .me{align-self:flex-start;background:#00ff88;color:#000;font-weight:600}
 .ai{align-self:flex-end;background:#23233a;border:1px solid #333}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#11111f;padding:12px;display:flex;gap:8px}
-input{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1c1c2e;color:white;outline:none}
-button{padding:14px 22px;border-radius:999px;border:none;background:#00ff88;font-weight:800;cursor:pointer}
+input{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1c1c2e;color:#fff;outline:none}
+button{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>اسألني أي شي - برمجة، كتابة، رياضيات</p></header>
-<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! أنا HAMMOUD AI، شو بدك أساعدك اليوم؟</div></div>
+<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>عقل حقيقي - بيجاوب على كل شي</p></header>
+<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! أنا HAMMOUD AI 🧠 اسألني أي شي بالعالم، ورح أجاوبك.</div></div>
 <div style="height:80px"></div>
-<div class="bar"><input id="q" placeholder="اكتب سؤالك هون..."><button onclick="ask()">ابعت ➤</button></div>
+<div class="bar"><input id="q" placeholder="اكتب أي سؤال..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ابعت ➤</button></div>
 <script>
-function ask(){
+const KEY="حط_مفتاحك_هون";
+async function ask(){
 let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
 let c=document.getElementById('chat');
-c.innerHTML+=`<div class='msg me'>${q}</div>`;
-setTimeout(()=>{c.innerHTML+=`<div class='msg ai'><b>HAMMOUD:</b> وصل سؤالك! أنا هسا بفكر فيه... جرب تسألني عن برمجة أو قصة أو رياضيات ✨</div>`;window.scrollTo(0,document.body.scrollHeight)},400);
-i.value='';window.scrollTo(0,document.body.scrollHeight)
+c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
+let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';c.appendChild(d);
+try{
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'انت HAMMOUD AI، مساعد ذكي من صنع حمود. جاوب بالعربي، باختصار وبطريقة حلوة ومفيدة.'},{role:'user',content:q}]})});
+let j=await r.json();
+let ans=j.choices[0].message.content;
+d.innerHTML='<b>HAMMOUD:</b> '+ans;
+}catch(e){d.innerHTML='<b>HAMMOUD:</b> في مشكلة بالمفتاح! تأكد إنك حطيت المفتاح صح من groq.com';}
+window.scrollTo(0,document.body.scrollHeight)
 }
 </script>
 </body>
