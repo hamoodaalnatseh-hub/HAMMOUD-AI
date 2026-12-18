@@ -1,9 +1,0 @@
-fastapi
-uvicorn[standard]
-sqlalchemy
-psycopg2-binary
-redis
-pydantic
-websockets
-httpx
-python-dotenv
