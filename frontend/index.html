@@ -18,22 +18,21 @@ button{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font
 </head>
 <body>
 <header><h1>🤖 HAMMOUD <span>AI</span></h1><p>عقل حقيقي - بيجاوب على كل شي</p></header>
-<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! أنا HAMMOUD AI 🧠 اسألني أي شي بالعالم، ورح أجاوبك.</div></div>
+<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! اسألني أي شي 🧠</div></div>
 <div style="height:80px"></div>
 <div class="bar"><input id="q" placeholder="اكتب أي سؤال..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ابعت ➤</button></div>
 <script>
-const KEY="حط_مفتاحك_هون";
+function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq هون (مرة وحدة بس):');if(k)localStorage.setItem('groq_key',k)}return k}
 async function ask(){
 let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
 let c=document.getElementById('chat');
 c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
 let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';c.appendChild(d);
+let KEY=getKey();if(!KEY){d.innerHTML='ما حطيت المفتاح';return}
 try{
-let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'انت HAMMOUD AI، مساعد ذكي من صنع حمود. جاوب بالعربي، باختصار وبطريقة حلوة ومفيدة.'},{role:'user',content:q}]})});
-let j=await r.json();
-let ans=j.choices[0].message.content;
-d.innerHTML='<b>HAMMOUD:</b> '+ans;
-}catch(e){d.innerHTML='<b>HAMMOUD:</b> في مشكلة بالمفتاح! تأكد إنك حطيت المفتاح صح من groq.com';}
+let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'system',content:'انت HAMMOUD AI، مساعد ذكي من صنع حمود. جاوب بالعربي، باختصار وبطريقة حلوة.'},{role:'user',content:q}]})});
+let j=await r.json();d.innerHTML='<b>HAMMOUD:</b> '+j.choices[0].message.content;
+}catch(e){localStorage.removeItem('groq_key');d.innerHTML='<b>HAMMOUD:</b> المفتاح غلط، اعمل Refresh وحط مفتاح جديد';}
 window.scrollTo(0,document.body.scrollHeight)
 }
 </script>
