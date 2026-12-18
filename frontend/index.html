@@ -3,60 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAMMOUD AI</title>
+<title>HAMMOUD AI - PRO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#05050f;color:#fff;min-height:100vh}
-header{text-align:center;padding:20px 14px 5px;background:linear-gradient(180deg,#1a0033,#05050f)}
-.logo{font-size:55px}.grad{background:linear-gradient(90deg,#00ff88,#00ccff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-p{color:#aaa;margin:5px}.btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px}
-.b{background:#22223a;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:999px;font-size:13px}
-#chat{max-width:700px;margin:15px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:12px 14px;border-radius:16px;line-height:1.7;max-width:90%;white-space:pre-wrap}
-.me{align-self:flex-start;background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;font-weight:700}
-.ai{align-self:flex-end;background:#23233a;border:1px solid #444}
-.msg img{width:100%;border-radius:12px;margin-top:8px}
-.bar{position:fixed;bottom:0;left:0;right:0;background:#11111f;padding:12px;display:flex;gap:8px}
-input{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1c1c2e;color:#fff;outline:none}
-.send{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font-weight:800}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui;background:#0f0f14;color:#e8e8ee;display:flex;height:100vh;overflow:hidden}
+aside{width:260px;background:#17171f;border-left:1px solid #2a2a35;display:flex;flex-direction:column;padding:16px;flex-shrink:0}
+aside h2{font-size:18px}aside h2 span{color:#ff5c39}
+.new{background:#ff5c39;color:#fff;border:none;padding:11px;border-radius:10px;font-weight:700;width:100%;margin:14px 0;cursor:pointer}
+.hist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.hist div{background:#22222e;padding:10px;border-radius:10px;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{padding:14px 20px;border-bottom:1px solid #2a2a35;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:16px}.top span{font-size:12px;background:#22222e;padding:6px 10px;border-radius:999px;color:#aaa}
+#chat{flex:1;overflow:auto;padding:20px;max-width:800px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.msg{line-height:1.8;white-space:pre-wrap;font-size:15px}
+.me{background:#1e1e28;padding:14px 16px;border-radius:16px;align-self:flex-start;max-width:85%}
+.ai{padding:4px 6px;align-self:stretch}
+.msg img{width:100%;max-width:500px;border-radius:14px;margin-top:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:800px;width:100%;margin:0 auto;padding:0 20px 10px}
+.card{background:#1a1a24;border:1px solid #2a2a35;padding:14px;border-radius:14px;cursor:pointer;font-size:13px}
+.card b{display:block;margin-bottom:4px}.card small{color:#999}
+.bar{padding:16px;max-width:800px;width:100%;margin:0 auto}
+.box{background:#1e1e28;border:1px solid #33333f;border-radius:18px;padding:8px;display:flex;gap:8px;align-items:center}
+input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:12px;font-size:15px}
+.send{background:#ff5c39;color:#fff;border:none;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.tools{display:flex;gap:8px;justify-content:center;padding-bottom:10px;flex-wrap:wrap}
+.tools button{background:#22222e;color:#ccc;border:1px solid #333;padding:7px 12px;border-radius:999px;font-size:12px;cursor:pointer}
+@media(max-width:700px){aside{display:none}}
 </style>
 </head>
 <body>
-<header><div class="logo">🤖</div><h1 class="grad">HAMMOUD AI</h1><p>عقل + رسام + كاتب ريلزات</p>
-<div class="btns">
-<button class="b" onclick="quick('اعملي سكريبت ريلز 30 ثانية عن النجاح، مع عنوان وهاشتاغات')">🎬 سكريبت ريل</button>
-<button class="b" onclick="quick('ارسملي صورة')">🖼️ ارسم صورة</button>
-<button class="b" onclick="share()">📤 شارك موقعي</button>
-<button class="b" onclick="clearChat()">🗑️ امسح</button>
-</div></header>
-<div id="chat"></div><div style="height:90px"></div>
-<div class="bar"><input id="q" placeholder="اكتب... ارسملي، اعملي ريل، اسألني أي شي..." onkeydown="if(event.key==='Enter')ask()"><button class="send" onclick="ask()">ابعت ➤</button></div>
-<script>
-let chat=document.getElementById('chat');
-let saved=localStorage.getItem('hammoud_chat');
-if(saved){chat.innerHTML=saved}else{chat.innerHTML=`<div class='msg ai'><b>HAMMOUD:</b> أهلاً حمود! 🔥<br>اكتبلي:<br>• <b>ارسملي</b> + شو بدك ارسم<br>• <b>اعملي ريل</b> + عن شو<br>• أو أي سؤال</div>`}
-function save(){localStorage.setItem('hammoud_chat',chat.innerHTML)}
-function clearChat(){localStorage.removeItem('hammoud_chat');location.reload()}
-function quick(t){document.getElementById('q').value=t;ask()}
-function share(){let txt='جرب HAMMOUD AI - عقل بيجاوب وبيرسم وبيعمل ريلزات! 🔥 '+location.href;if(navigator.share){navigator.share({text:txt})}else{navigator.clipboard.writeText(txt);alert('تم نسخ رابط موقعك!')}}
-function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}
-async function ask(){
-let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
-chat.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
-let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';chat.appendChild(d);save();
-window.scrollTo(0,document.body.scrollHeight);
-try{
-if(q.includes('ارسم')||q.includes('صورة')){
-let prompt=q.replace('ارسملي','').replace('ارسم','');
-let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt+' , high quality, cinematic')+'?seed='+Math.floor(Math.random()*9999);
-d.innerHTML=`<b>HAMMOUD:</b> رسمتلك هاي! 🎨<br><img src="${url}">`;
-}else{
-let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('انت HAMMOUD AI. اذا طلب سكريبت ريل، اكتب: النص، المشاهد، العنوان، الهاشتاغات. جاوب بالعربي باختصار. سؤال: '+q));
-let t=await r.text();
-d.innerHTML=`<b>HAMMOUD:</b> ${t}<br><button class="b" onclick="speak(this.parentElement.innerText)">🔊 اسمع الجواب</button>`;
-}
-}catch(e){d.innerHTML='<b>HAMMOUD:</b> مشكلة اتصال، جرب مرة ثانية'}
-save();window.scrollTo(0,document.body.scrollHeight)
-}
-</script>
-</body>
-</html>
+<aside><h2>🤖 HAMMOUD <span>AI</span></h2><button class="new" onclick="newChat()">+ محادثة جديدة</button><div class="hist" id="hist"></div><div style="font-size:12px;color:#777;padding-top:10px">حمود - مساعدك الشخصي<br>يعرف كل شي، بيجاوب، بيرسم، بيكتب</div></aside>
+<main>
+<div class="top"><b>HAMMOUD AI PRO</b><span>● متصل - جاهز</span></div>
+<div id="chat"></div>
+<div class="cards" id="cards">
+<div class="card" onclick="quick('ساعدني ادرس: اشرحلي الدرس ببساطة واعملي اسئلة عليه')"><b>📚 ادرس مكاني</b><small>اشرح + اسئلة + ملخص</small></div>
+<div class="card" onclick="quick('اعملي سكريبت ريل 30 ثانية، مع النص والمشاهد والعنوان والهاشتاغات، عن: ')"><b>🎬 اعملي ريل</b><small>سكريبت كامل جاهز</small></div
