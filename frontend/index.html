@@ -5,34 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAMMOUD AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a0a12;color:#fff;min-height:100vh}
-header{text-align:center;padding:22px 14px 5px}h1{margin:0;font-size:30px}h1 span{color:#00ff88}p{color:#aaa}
-#chat{max-width:700px;margin:18px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:12px 14px;border-radius:16px;line-height:1.7;max-width:88%;white-space:pre-wrap}
-.me{align-self:flex-start;background:#00ff88;color:#000;font-weight:600}
-.ai{align-self:flex-end;background:#23233a;border:1px solid #333}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#05050f;color:#fff;min-height:100vh}
+header{text-align:center;padding:20px 14px 5px;background:linear-gradient(180deg,#1a0033,#05050f)}
+.logo{font-size:55px}.grad{background:linear-gradient(90deg,#00ff88,#00ccff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+p{color:#aaa;margin:5px}.btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px}
+.b{background:#22223a;color:#fff;border:1px solid #444;padding:8px 14px;border-radius:999px;font-size:13px}
+#chat{max-width:700px;margin:15px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:16px;line-height:1.7;max-width:90%;white-space:pre-wrap}
+.me{align-self:flex-start;background:linear-gradient(90deg,#00ff88,#00ccff);color:#000;font-weight:700}
+.ai{align-self:flex-end;background:#23233a;border:1px solid #444}
+.msg img{width:100%;border-radius:12px;margin-top:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;background:#11111f;padding:12px;display:flex;gap:8px}
 input{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1c1c2e;color:#fff;outline:none}
-button{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font-weight:800}
+.send{padding:14px 20px;border-radius:999px;border:none;background:#00ff88;font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>عقل حقيقي - بدون مفتاح - بيجاوب على كل شي</p></header>
-<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! اسألني أي شي 🧠</div></div>
-<div style="height:80px"></div>
-<div class="bar"><input id="q" placeholder="اكتب أي سؤال..." onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">ابعت ➤</button></div>
+<header><div class="logo">🤖</div><h1 class="grad">HAMMOUD AI</h1><p>عقل + رسام + كاتب ريلزات</p>
+<div class="btns">
+<button class="b" onclick="quick('اعملي سكريبت ريلز 30 ثانية عن النجاح، مع عنوان وهاشتاغات')">🎬 سكريبت ريل</button>
+<button class="b" onclick="quick('ارسملي صورة')">🖼️ ارسم صورة</button>
+<button class="b" onclick="share()">📤 شارك موقعي</button>
+<button class="b" onclick="clearChat()">🗑️ امسح</button>
+</div></header>
+<div id="chat"></div><div style="height:90px"></div>
+<div class="bar"><input id="q" placeholder="اكتب... ارسملي، اعملي ريل، اسألني أي شي..." onkeydown="if(event.key==='Enter')ask()"><button class="send" onclick="ask()">ابعت ➤</button></div>
 <script>
+let chat=document.getElementById('chat');
+let saved=localStorage.getItem('hammoud_chat');
+if(saved){chat.innerHTML=saved}else{chat.innerHTML=`<div class='msg ai'><b>HAMMOUD:</b> أهلاً حمود! 🔥<br>اكتبلي:<br>• <b>ارسملي</b> + شو بدك ارسم<br>• <b>اعملي ريل</b> + عن شو<br>• أو أي سؤال</div>`}
+function save(){localStorage.setItem('hammoud_chat',chat.innerHTML)}
+function clearChat(){localStorage.removeItem('hammoud_chat');location.reload()}
+function quick(t){document.getElementById('q').value=t;ask()}
+function share(){let txt='جرب HAMMOUD AI - عقل بيجاوب وبيرسم وبيعمل ريلزات! 🔥 '+location.href;if(navigator.share){navigator.share({text:txt})}else{navigator.clipboard.writeText(txt);alert('تم نسخ رابط موقعك!')}}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';speechSynthesis.speak(u)}
 async function ask(){
 let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
-let c=document.getElementById('chat');
-c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
-let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';c.appendChild(d);
+chat.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';
+let d=document.createElement('div');d.className='msg ai';d.innerHTML='<b>HAMMOUD:</b> عم بفكر... 🤔';chat.appendChild(d);save();
+window.scrollTo(0,document.body.scrollHeight);
 try{
-let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('انت HAMMOUD AI، مساعد ذكي من صنع حمود. جاوب بالعربي باختصار. سؤال المستخدم: '+q));
+if(q.includes('ارسم')||q.includes('صورة')){
+let prompt=q.replace('ارسملي','').replace('ارسم','');
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt+' , high quality, cinematic')+'?seed='+Math.floor(Math.random()*9999);
+d.innerHTML=`<b>HAMMOUD:</b> رسمتلك هاي! 🎨<br><img src="${url}">`;
+}else{
+let r=await fetch('https://text.pollinations.ai/'+encodeURIComponent('انت HAMMOUD AI. اذا طلب سكريبت ريل، اكتب: النص، المشاهد، العنوان، الهاشتاغات. جاوب بالعربي باختصار. سؤال: '+q));
 let t=await r.text();
-d.innerHTML='<b>HAMMOUD:</b> '+t;
+d.innerHTML=`<b>HAMMOUD:</b> ${t}<br><button class="b" onclick="speak(this.parentElement.innerText)">🔊 اسمع الجواب</button>`;
+}
 }catch(e){d.innerHTML='<b>HAMMOUD:</b> مشكلة اتصال، جرب مرة ثانية'}
-window.scrollTo(0,document.body.scrollHeight)
+save();window.scrollTo(0,document.body.scrollHeight)
 }
 </script>
 </body>
