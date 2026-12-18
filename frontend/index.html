@@ -2,27 +2,36 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAMMOUD AI</title>
 <style>
-body{font-family:Arial;background:#0f0f0f;color:white;text-align:center}
-#chat{max-width:600px;margin:20px auto;background:#1a1a1a;padding:20px;border-radius:15px}
-input{width:70%;padding:12px;border-radius:10px;border:none}
-button{padding:12px 20px;background:#00ff88;border:none;border-radius:10px;font-weight:bold}
-.msg{background:#2a2a2a;padding:10px;margin:10px;border-radius:10px;text-align:right}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:linear-gradient(180deg,#0a0a12,#131324);color:white;min-height:100vh}
+header{text-align:center;padding:28px 16px 10px}
+h1{margin:0;font-size:32px}
+h1 span{color:#00ff88}
+p{color:#aaa;margin:8px 0 0}
+#chat{max-width:700px;margin:20px auto;padding:0 14px;display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 14px;border-radius:16px;line-height:1.6;max-width:85%}
+.me{align-self:flex-start;background:#00ff88;color:#000;font-weight:600}
+.ai{align-self:flex-end;background:#23233a;border:1px solid #333}
+.bar{position:fixed;bottom:0;left:0;right:0;background:#11111f;padding:12px;display:flex;gap:8px}
+input{flex:1;padding:14px;border-radius:999px;border:1px solid #333;background:#1c1c2e;color:white;outline:none}
+button{padding:14px 22px;border-radius:999px;border:none;background:#00ff88;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>🤖 HAMMOUD AI</h1>
-<p>اسألني أي شي - برمجة، كتابة، رياضيات</p>
-<div id="chat"></div>
-<input id="q" placeholder="اكتب سؤالك هون...">
-<button onclick="ask()">ابعت</button>
+<header><h1>🤖 HAMMOUD <span>AI</span></h1><p>اسألني أي شي - برمجة، كتابة، رياضيات</p></header>
+<div id="chat"><div class="msg ai"><b>HAMMOUD:</b> أهلاً! أنا HAMMOUD AI، شو بدك أساعدك اليوم؟</div></div>
+<div style="height:80px"></div>
+<div class="bar"><input id="q" placeholder="اكتب سؤالك هون..."><button onclick="ask()">ابعت ➤</button></div>
 <script>
 function ask(){
-let q=document.getElementById('q').value;
+let i=document.getElementById('q');let q=i.value.trim();if(!q)return;
 let c=document.getElementById('chat');
-c.innerHTML+=`<div class='msg'><b>انت:</b> ${q}</div><div class='msg'><b>HAMMOUD:</b> وصل سؤالك! العقل شغال عليه...</div>`;
-document.getElementById('q').value='';
+c.innerHTML+=`<div class='msg me'>${q}</div>`;
+setTimeout(()=>{c.innerHTML+=`<div class='msg ai'><b>HAMMOUD:</b> وصل سؤالك! أنا هسا بفكر فيه... جرب تسألني عن برمجة أو قصة أو رياضيات ✨</div>`;window.scrollTo(0,document.body.scrollHeight)},400);
+i.value='';window.scrollTo(0,document.body.scrollHeight)
 }
 </script>
 </body>
