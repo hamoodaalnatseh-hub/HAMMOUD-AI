@@ -1,49 +1,58 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#00ff88"><title>HAMMOUD AI</title>
-<style>body{margin:0;font-family:system-ui;background:#0a0a12;color:#fff;min-height:100vh}header{text-align:center;padding:14px}h1{margin:0;font-size:24px}h1 span{color:#00ff88}p{color:#aaa;font-size:12px}#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:180px;display:flex;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.8;white-space:pre-wrap}.me{background:#00ff88;color:#000;align-self:flex-start}.ai{background:#23233a;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#111;padding:12px;display:flex;gap:6px}input{flex:1;padding:14px;border-radius:999px;border:none;background:#222;color:#fff}button{padding:14px 14px;border-radius:999px;border:none;background:#00ff88;font-weight:800;font-size:14px}
-#bot{position:fixed;bottom:95px;left:14px;width:78px;height:78px;background:linear-gradient(135deg,#00ff88,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;cursor:pointer;z-index:99;box-shadow:0 0 25px #00ff88;animation:float 2s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
-#botTalk{position:fixed;bottom:185px;left:14px;background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;font-weight:700;max-width:220px;display:none;z-index:99}
-.teach{background:#1a1a24;border:1px solid #00ff88;border-radius:14px;padding:12px;margin:10px auto;max-width:700px;display:none}.teach input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff}
-.box{background:#1a1a24;border:1px solid #444;border-radius:14px;padding:14px;display:none;margin:14px auto;max-width:700px}.box input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#222;color:#fff}.box button{width:100%}.ord{background:#222;padding:10px;border-radius:10px;margin:6px 0}</style>
+<style>body{margin:0;font-family:system-ui;background:#0b141a;color:#fff;min-height:100vh}.top{background:#202c33;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0}.top b{font-size:20px}.search{background:#2a3942;margin:10px 14px;padding:12px 16px;border-radius:999px;color:#8696a0;display:flex;gap:8px}.chatlist{padding:0 10px}.chatrow{display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #222}.chatrow img{width:52px;height:52px;border-radius:50%;object-fit:cover}.chatrow .n{font-weight:700}.chatrow .m{color:#8696a0;font-size:13px}.badge{background:#00a884;color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+#popup{position:fixed;bottom:0;left:0;right:0;background:#111b21;border-radius:24px 24px 0 0;padding:20px 18px 28px;text-align:center;z-index:100;box-shadow:0 -10px 40px #000}
+#popup img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #00ff88}
+#popup h2{font-size:24px;line-height:1.5;margin:14px 0 6px}#popup p{color:#8696a0;line-height:1.8;font-size:14px}
+.btn{width:100%;padding:16px;border:none;border-radius:999px;background:#0084ff;color:#fff;font-size:18px;font-weight:800;margin-top:14px}.btn2{width:100%;padding:14px;border:none;border-radius:999px;background:#00a884;color:#fff;font-size:16px;font-weight:800;margin-top:10px}
+#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:150px;display:none;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.8;white-space:pre-wrap}.me{background:#005c4b;align-self:flex-start}.ai{background:#202c33;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#202c33;padding:12px;display:none;gap:6px}.bar input{flex:1;padding:14px;border-radius:999px;border:none;background:#2a3942;color:#fff}.bar button{padding:14px 14px;border-radius:999px;border:none;background:#00a884;font-weight:800}
+#bot{position:fixed;bottom:95px;left:14px;width:70px;height:70px;background:linear-gradient(135deg,#00ff88,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;z-index:99;box-shadow:0 0 25px #00ff88;animation:float 2s ease-in-out infinite;display:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}</style>
 </head>
 <body>
-<header><h1>HAMMOUD <span>AI</span> 🤖</h1><p>صاحبك على الشاشة - احكي معه وعلّمه</p>
-<div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
-<button style="background:#222;color:#fff;padding:8px 12px" onclick="document.getElementById('teach').style.display='block'">🧠 علّمني شي</button>
-<button style="background:#222;color:#fff;padding:8px 12px" onclick="speak('أنا حمود أي آي، صاحبك، احكي معي')">🔊 احكي معي</button>
-<button style="background:#222;color:#fff;padding:8px 12px" onclick="showOrder()">🛒 اطلب</button>
-<button style="background:#222;color:#fff;padding:8px 12px" onclick="showOrders()">📋 طلباتي</button>
-<button style="background:#222;color:#fff;padding:8px 12px" onclick="localStorage.removeItem('groq_key');alert('تم مسح المفتاح، اسأل سؤال وحط المفتاح القديم')">🔑 غير المفتاح</button>
-</div></header>
-<div class="teach" id="teach"><b>🧠 علّمني:</b><input id="tQ" placeholder="مثال: شو اسمي؟"><input id="tA" placeholder="مثال: اسمك حمود"><button onclick="teachMe()" style="width:100%;margin-top:6px">علّمني ✅</button></div>
-<div class="box" id="orderBox"><b>🛒 اطلب هسا</b><input id="oName" placeholder="اسمك"><input id="oPhone" placeholder="رقم واتسابك"><input id="oItem" placeholder="شو بدك؟"><button onclick="saveOrder()">ابعت الطلب ✅</button></div>
-<div id="chat"><div class="msg ai">أهلاً حمود! 👋🔥<br>أنا HAMMOUD AI الجديد، بعقل GPT-OSS-120B.<br>احكي معي صوت، علّمني شي، وأنا بتذكره!</div></div>
-<div id="botTalk"></div>
+<div id="home">
+<div class="top"><b>واتساب</b><div>📷 ⋮</div></div>
+<div class="search">🔍 بحث...</div>
+<div class="chatlist">
+<div class="chatrow"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><div class="n">HAMMOUD AI 🤖</div><div class="m">🎤 أهلاً فيك! أنا جاهز أساعدك...</div></div><div class="badge">1</div></div>
+<div class="chatrow"><img src="https://i.pravatar.cc/100?img=32"><div style="flex:1"><div class="n">ام سند</div><div class="m">مكالمة صوتية</div></div></div>
+<div class="chatrow"><img src="https://i.pravatar.cc/100?img=45"><div style="flex:1"><div class="n">تسوق اون لاين</div><div class="m">🛒 سوقنا غير...</div></div></div>
+</div>
+</div>
+
+<div id="popup">
+<div style="text-align:left"><span onclick="closePop()" style="font-size:24px;cursor:pointer">✕</span></div>
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400">
+<h2>تخلّص من الأعمال الروتينية<br>المرهقة باستخدام<br>HAMMOUD AI</h2>
+<p>يمكنك الدردشة مع HAMMOUD AI في واتساب. ثبّت التطبيق لبدء الاستخدام.</p>
+<button class="btn" onclick="startChat()">تثبيت تطبيق HAMMOUD AI</button>
+<button class="btn2" onclick="openWhats()">💬 افتحني على واتساب + صوت تحية</button>
+<p style="font-size:11px;margin-top:10px">اضغط تثبيت عشان يصير عندك أيقونة على شاشتك</p>
+</div>
+
+<div id="chat"><div class="msg ai">أهلاً وسهلاً فيك! 👋🔥<br>أنا HAMMOUD AI، صاحب المحل.<br>شو بدك اليوم؟ اطلب، اسأل، احكي معي صوت!</div></div>
 <div id="bot" onclick="botTalk()">🤖</div>
-<div class="bar"><input id="q" placeholder="احكي مع صاحبك..." onkeydown="if(event.key==='Enter')ask()"><button onclick="startVoice()">🎤</button><button onclick="ask()">ابعت ➤</button></div>
+<div class="bar" id="bar"><input id="q" placeholder="اكتب..." onkeydown="if(event.key==='Enter')ask()"><button onclick="startVoice()">🎤</button><button onclick="ask()">➤</button></div>
+
 <script>
 let memory=JSON.parse(localStorage.getItem('memory')||'{}');
-function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=1.1;speechSynthesis.speak(u)}catch(e){}}
-function botTalk(){let talks=['أنا هون حمود! 🔥','احكي معي، أنا سامعك','علمني شي جديد اليوم','انت وحش! 💪','شو بدك نتعلم اليوم؟'];let t=talks[Math.floor(Math.random()*talks.length)];let b=document.getElementById('botTalk');b.style.display='block';b.innerText=t;speak(t);setTimeout(()=>b.style.display='none',3000)}
-function teachMe(){let q=document.getElementById('tQ').value.trim();let a=document.getElementById('tA').value.trim();if(!q||!a){alert('عبي الاثنين');return}memory[q.toLowerCase()]=a;localStorage.setItem('memory',JSON.stringify(memory));document.getElementById('teach').style.display='none';document.getElementById('chat').innerHTML+=`<div class='msg ai'>تمام! تعلمت ✅<br>إذا سألتني: <b>${q}</b><br>رح أجاوبك: <b>${a}</b></div>`;speak('تمام تعلمت')}
-function showOrder(){document.getElementById('orderBox').style.display='block'}
-function saveOrder(){let n=document.getElementById('oName').value;let p=document.getElementById('oPhone').value;let it=document.getElementById('oItem').value;if(!n||!p||!it){alert('عبي الكل');return}let o=JSON.parse(localStorage.getItem('orders')||'[]');o.push({n,p,it});localStorage.setItem('orders',JSON.stringify(o));document.getElementById('orderBox').style.display='none';document.getElementById('chat').innerHTML+=`<div class='msg ai'>شكراً ${n}! وصل طلبك: ${it}</div>`}
-function showOrders(){let o=JSON.parse(localStorage.getItem('orders')||'[]');let ch=document.getElementById('chat');if(!o.length){ch.innerHTML+=`<div class='msg ai'>لسا ما فيه طلبات</div>`;return}let h='<b>طلباتي:</b><br>';o.forEach((x,i)=>{h+=`<div class='ord'>${i+1}. ${x.n} - ${x.p} - ${x.it}</div>`});ch.innerHTML+=`<div class='msg ai'>${h}</div>`}
-function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq القديم تبعك (gsk_...) هون:');if(k){k=k.trim();localStorage.setItem('groq_key',k)}}return k}
-function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('استعمل Chrome للصوت');return}let r=new SR();r.lang='ar-SA';r.onresult=(e)=>{document.getElementById('q').value=e.results[0][0].transcript;ask()};r.start()}
-async function ask(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';let d=document.createElement('div');d.className='msg ai';d.innerHTML='🧠 عم بفكر...';c.appendChild(d);
-for(let k in memory){if(q.toLowerCase().includes(k.toLowerCase())){d.innerHTML=`أنا متذكر! 🧠<br>${memory[k]}`;speak(memory[k]);return}}
-if(q.includes('علمني')){d.innerHTML='اضغط على زر 🧠 علمني شي فوق، وعبي السؤال والجواب!';return}
-try{
-let KEY=getKey();if(!KEY){d.innerHTML='ما حطيت المفتاح';return}
-let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'انت HAMMOUD AI، صاحب حمود. جاوب بالعربي العامي الفلسطيني، جواب مفصل وحلو، وكأنك صاحبه.'},{role:'user',content:q}]})});
-let j=await r.json();if(j.error){d.innerHTML='الخطأ: '+j.error.message;return}
-d.innerHTML=j.choices[0].message.content;speak(j.choices[0].message.content.slice(0,200));
-}catch(e){d.innerHTML='مشكلة اتصال، جرب مرة ثانية'}
-window.scrollTo(0,document.body.scrollHeight)}
-setInterval(botTalk,25000);
+function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=1.05;speechSynthesis.speak(u)}catch(e){}}
+// صوت التحية أول ما يفتح - لازم الزبون يلمس الشاشة أول مرة بسبب قوانين المتصفح
+let greeted=false;
+function greet(){if(greeted)return;greeted=true;speak('أهلا وسهلا فيك عند حمود أي آي، نورتنا، شو بدك أساعدك اليوم؟')}
+document.addEventListener('click',greet);
+function closePop(){document.getElementById('popup').style.display='none'}
+function startChat(){document.getElementById('popup').style.display='none';document.getElementById('home').style.display='none';document.getElementById('chat').style.display='flex';document.getElementById('bar').style.display='flex';document.getElementById('bot').style.display='flex';greet();speak('أهلا وسهلا فيك، أنا حمود أي آي، شو بدك اليوم؟')}
+function openWhats(){let num='970599000000'; // <-- حط رقمك هون
+let msg=encodeURIComponent('أهلاً حمود! بدي أطلب من HAMMOUD AI');
+window.open('https://wa.me/'+num+'?text='+msg,'_blank');speak('تمام، فتحتلك الواتساب، أهلا وسهلا فيك')}
+function botTalk(){speak('أنا هون، احكي معي')}
+function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('استعمل Chrome');return}let r=new SR();r.lang='ar-SA';r.onresult=(e)=>{document.getElementById('q').value=e.results[0][0].transcript;ask()};r.start()}
+function getKey(){let k=localStorage.getItem('groq_key');if(!k){k=prompt('حط مفتاح Groq (gsk_...)');if(k){localStorage.setItem('groq_key',k.trim())}}return k}
+async function ask(){let i=document.getElementById('q');let q=i.value.trim();if(!q)return;let c=document.getElementById('chat');c.innerHTML+=`<div class='msg me'>${q}</div>`;i.value='';let d=document.createElement('div');d.className='msg ai';d.innerHTML='...';c.appendChild(d);
+for(let k in memory){if(q.toLowerCase().includes(k.toLowerCase())){d.innerHTML=memory[k];speak(memory[k]);return}}
+try{let KEY=getKey();let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'openai/gpt-oss-120b',messages:[{role:'system',content:'انت HAMMOUD AI، مساعد محل حمود. جاوب بالعربي العامي الفلسطيني، جواب مفيد وودود، وساعد الزبون يطلب.'},{role:'user',content:q}]})});let j=await r.json();let ans=j.choices[0].message.content;d.innerHTML=ans;speak(ans.slice(0,200));}catch(e){d.innerHTML='مشكلة اتصال'}}
 </script>
 </body>
 </html>
