@@ -1,27 +1,54 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#00ff88"><title>HAMMOUD AI - ذاكرة</title>
-<style>body{margin:0;font-family:system-ui;background:#0b141a;color:#fff}header{text-align:center;padding:14px;background:#111b21}h1{margin:0}h1 span{color:#00ff88}p{color:#aaa;font-size:12px}.btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.b{background:#2a3942;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:999px;font-size:12px}#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:150px;display:flex;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.9;white-space:pre-wrap}.me{background:#005c4b;align-self:flex-start}.ai{background:#202c33;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#202c33;padding:12px;display:flex;gap:6px}.bar input{flex:1;padding:14px;border-radius:999px;border:none;background:#2a3942;color:#fff}.bar button{padding:14px 14px;border-radius:999px;border:none;background:#00a884;font-weight:800}
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#00ff88"><title>HAMMOUD AI</title>
+<style>body{margin:0;font-family:system-ui;background:#0b141a;color:#fff;min-height:100vh}.top{background:#202c33;padding:14px 16px;display:flex;justify-content:space-between}.top b{font-size:20px}.search{background:#2a3942;margin:10px 14px;padding:12px 16px;border-radius:999px;color:#8696a0}.chatrow{display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #222}.chatrow img{width:52px;height:52px;border-radius:50%;object-fit:cover}.n{font-weight:700}.m{color:#8696a0;font-size:13px}.badge{background:#00a884;color:#000;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+#popup{position:fixed;bottom:0;left:0;right:0;background:#111b21;border-radius:24px 24px 0 0;padding:20px 18px 28px;text-align:center;z-index:100;box-shadow:0 -10px 40px #000}
+#popup img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #00ff88}
+#popup h2{font-size:24px;line-height:1.5;margin:14px 0 6px}#popup p{color:#8696a0;line-height:1.8;font-size:14px}
+.btn{width:100%;padding:16px;border:none;border-radius:999px;background:#0084ff;color:#fff;font-size:18px;font-weight:800;margin-top:14px}.btn2{width:100%;padding:14px;border:none;border-radius:999px;background:#00a884;color:#fff;font-size:16px;font-weight:800;margin-top:10px}
+.btns{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}.b{background:#2a3942;color:#fff;border:1px solid #444;padding:9px 12px;border-radius:999px;font-size:12px}
+#chat{max-width:700px;margin:0 auto;padding:14px;padding-bottom:150px;display:none;flex-direction:column;gap:10px}.msg{padding:12px;border-radius:14px;line-height:1.9;white-space:pre-wrap}.me{background:#005c4b;align-self:flex-start}.ai{background:#202c33;align-self:flex-end}.bar{position:fixed;bottom:0;left:0;right:0;background:#202c33;padding:12px;display:none;gap:6px}.bar input{flex:1;padding:14px;border-radius:999px;border:none;background:#2a3942;color:#fff}.bar button{padding:14px 14px;border-radius:999px;border:none;background:#00a884;font-weight:800}
 .box{background:#111b21;border:1px solid #00ff88;border-radius:14px;padding:14px;display:none;margin:12px auto;max-width:700px}.box input,.box textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#2a3942;color:#fff;box-sizing:border-box}.box button{width:100%;padding:13px;background:#00a884;border:none;border-radius:999px;color:#fff;font-weight:800}
-.idea{background:#1a2e26;border-right:4px solid #00ff88;padding:10px;border-radius:10px;margin:6px 0}.lesson{background:#2a1a00;border-right:4px solid #ffaa00;padding:10px;border-radius:10px;margin:6px 0}</style>
+.idea{background:#1a2e26;border-right:4px solid #00ff88;padding:10px;border-radius:10px;margin:6px 0}
+#bot{position:fixed;bottom:95px;left:14px;width:70px;height:70px;background:linear-gradient(135deg,#00ff88,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;z-index:99;box-shadow:0 0 25px #00ff88;animation:float 2s ease-in-out infinite;display:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+#botTalk{position:fixed;bottom:175px;left:14px;background:#fff;color:#000;padding:8px 12px;border-radius:16px;font-size:13px;font-weight:700;max-width:220px;display:none;z-index:99}</style>
 </head>
 <body>
-<header><h1>HAMMOUD <span>AI</span> 🧠</h1><p>ذاكرة بتتعلم منك وبتعلمك - مش بوت بينسى</p>
-<div class="btns">
-<button class="b" onclick="showBox('teachBox')">🧠 علّمني</button>
-<button class="b" onclick="showBox('ideaBox')">💡 فكرة جديدة</button>
-<button class="b" onclick="showMemory()">📚 شو بتتذكر؟</button>
-<button class="b" onclick="showIdeas()">💡 أفكاري</button>
-<button class="b" onclick="askLesson()">🎓 علّمني شي اليوم</button>
-<button class="b" onclick="if(confirm('متأكد بدك ينسى كل شي؟')){localStorage.removeItem('h_memory');localStorage.removeItem('h_ideas');alert('نسيت كل شي')}">🗑️ انسى</button>
-</div></header>
+<div id="home">
+<div class="top"><b>واتساب</b><div>📷 ⋮</div></div>
+<div class="search">🔍 بحث...</div>
+<div class="chatrow"><img src="https://i.pravatar.cc/100?img=12"><div style="flex:1"><div class="n">HAMMOUD AI 🤖</div><div class="m">🎤 هلا والله، نورتنا...</div></div><div class="badge">1</div></div>
+<div class="chatrow"><img src="https://i.pravatar.cc/100?img=32"><div style="flex:1"><div class="n">ام سند</div><div class="m">مكالمة صوتية</div></div></div>
+</div>
 
-<div class="box" id="teachBox"><b>🧠 علّمني شي جديد</b><input id="tQ" placeholder="مثال: شو شغلي؟ / شو حلمي؟ / شو بحب؟"><input id="tA" placeholder="الجواب اللي بدك أحفظه"><button onclick="teachMe()">احفظ بذاكرتك ✅</button></div>
-<div class="box" id="ideaBox"><b>💡 فكرة جديدة منك</b><textarea id="ideaText" placeholder="اكتب فكرتك هون... مثال: بدي افتح محل أونلاين، بدي أبيع..."></textarea><button onclick="saveIdea()">احفظ فكرتي 💡</button></div>
+<div id="popup">
+<div style="text-align:left"><span onclick="closePop()" style="font-size:24px;cursor:pointer">✕</span></div>
+<img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400">
+<h2>تخلّص من الأعمال الروتينية<br>المرهقة باستخدام<br>HAMMOUD AI</h2>
+<p>احكي مع حمود، بلهجتنا، مش صوت روبوت. بيتعلم منك وبيعلمك.</p>
+<button class="btn" onclick="startChat()">تثبيت تطبيق HAMMOUD AI</button>
+<button class="btn2" onclick="openWhats()">💬 افتحني على واتساب - 972595496666</button>
+<p style="font-size:11px;margin-top:10px">اضغط تثبيت عشان يصير عندك أيقونة على شاشتك</p>
+</div>
 
-<div id="chat"><div class="msg ai">هلا والله حمود! 👋🔥<br><br>أنا مش بوت عادي، أنا عندي ذاكرة!<br><br>🧠 <b>علّمني:</b> قلي `علمني انه اسمي حمود` وأنا بحفظها<br>💡 <b>أفكارك:</b> قلي أي فكرة وأنا بحفظها وبطورها معك<br>🎓 <b>اتعلم مني:</b> قلي `علمني شي اليوم` وأنا بعلمك شغلة جديدة<br><br>يلا، شو بدك تعلمني اليوم؟</div></div>
-<div class="bar"><input id="q" placeholder="احكي معي... علمني، فكرة، علمني شي" onkeydown="if(event.key==='Enter')ask()"><button onclick="startVoice()">🎤</button><button onclick="ask()">➤</button></div>
+<div style="max-width:700px;margin:0 auto;padding:0 14px"><div class="btns"><button class="b" onclick="showBox('teachBox')">🧠 علّمني</button><button class="b" onclick="showBox('ideaBox')">💡 فكرة جديدة</button><button class="b" onclick="showMemory()">📚 شو بتتذكر؟</button><button class="b" onclick="showIdeas()">💡 أفكاري</button><button class="b" onclick="askLesson()">🎓 علّمني شي اليوم</button></div></div>
+<div class="box" id="teachBox"><b>🧠 علّمني شي جديد</b><input id="tQ" placeholder="مثال: شو شغلي؟"><input id="tA" placeholder="الجواب اللي بدك أحفظه"><button onclick="teachMe()">احفظ بذاكرتك ✅</button></div>
+<div class="box" id="ideaBox"><b>💡 فكرة جديدة منك</b><textarea id="ideaText" placeholder="اكتب فكرتك هون..."></textarea><button onclick="saveIdea()">احفظ فكرتي 💡</button></div>
+
+<div id="chat"><div class="msg ai">هلا والله حمود! 👋🔥<br>أنا مش بوت عادي، أنا عندي ذاكرة!<br><br>🧠 علّمني: قلي `علمني انه اسمي حمود`<br>💡 أفكارك: اكتب فكرة وأنا بحفظها وبطورها<br>🎓 اتعلم مني: قلي `علمني شي اليوم`</div></div>
+<div id="botTalk"></div>
+<div id="bot" onclick="botTalk()">🤖</div>
+<div class="bar" id="bar"><input id="q" placeholder="احكي معي..." onkeydown="if(event.key==='Enter')ask()"><button onclick="startVoice()">🎤</button><button onclick="ask()">➤</button></div>
 <audio id="greetAudio" src="greeting.mp3" preload="auto"></audio>
+
 <script>
 let memory=JSON.parse(localStorage.getItem('h_memory')||'{}');
-let ideas=JSON.parse(localStorage.getItem('h_ideas')||'[]
+let ideas=JSON.parse(localStorage.getItem('h_ideas')||'[]');
+let MY_WHATS='972595496666';
+function showBox(id){document.querySelectorAll('.box').forEach(b=>b.style.display='none');document.getElementById(id).style.display='block'}
+function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=0.92;u.pitch=0.95;let vs=speechSynthesis.getVoices();let ar=vs.find(v=>v.lang.includes('ar'));if(ar)u.voice=ar;speechSynthesis.speak(u)}catch(e){}}
+function playGreeting(){let a=document.getElementById('greetAudio');a.play().catch(()=>{speak('هلا والله، أهلا وسهلا فيك عند حمود، نورتنا والله')})}
+let greeted=false;document.addEventListener('click',()=>{if(!greeted){greeted=true;playGreeting()}});
+function botTalk(){let talks=['أنا هون حمود! 🔥','احكي معي، أنا سامعك','علمني شي جديد اليوم','انت وحش! 💪'];let t=talks[Math.floor(Math.random()*talks.length)];let b=document.getElementById('botTalk');b.style.display='block';b.innerText=t;speak(t);setTimeout(()=>b.style.display='none',3000)}
+function closePop(){document.getElementById('popup
